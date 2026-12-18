@@ -1,0 +1,13 @@
+# run outputs (including quarantined pre-fix results)
+FLTRUST_results/
+FLTRUST_results_invalid_nnpack/
+
+# datasets (shared data lives in ../datasets, outside this repo; this guards against copies)
+datasets/
+*.gz
+*-ubyte
+
+# environment and bytecode
+.venv/
+__pycache__/
+*.pyc

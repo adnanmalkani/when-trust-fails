@@ -1,0 +1,37 @@
+variant,subset,y,n,rho,p
+all,all,d_target_to_normal,1280,0.2547,2.082e-20
+all,all,d_target_recall,1280,-0.2554,1.633e-20
+all,excl. monopoly,d_target_to_normal,1264,0.2336,3.992e-17
+all,excl. monopoly,d_target_recall,1264,-0.2327,5.28e-17
+fedavg-local,all,d_target_to_normal,240,0.4629,3.805e-14
+fedavg-local,all,d_target_recall,240,-0.5272,1.445e-18
+fedavg-local,excl. monopoly,d_target_to_normal,236,0.4351,2.558e-12
+fedavg-local,excl. monopoly,d_target_recall,236,-0.5027,1.615e-16
+fedavg-sgd,all,d_target_to_normal,240,0.7411,4.593e-43
+fedavg-sgd,all,d_target_recall,240,-0.6359,1.335e-28
+fedavg-sgd,excl. monopoly,d_target_to_normal,236,0.7278,3.324e-40
+fedavg-sgd,excl. monopoly,d_target_recall,236,-0.6171,3.646e-26
+fltrust,all,d_target_to_normal,240,0.2913,4.455e-06
+fltrust,all,d_target_recall,240,-0.3863,5.803e-10
+fltrust,excl. monopoly,d_target_to_normal,236,0.2546,7.633e-05
+fltrust,excl. monopoly,d_target_recall,236,-0.3546,2.129e-08
+rffl-a0,all,d_target_to_normal,80,0.003098,0.9782
+rffl-a0,all,d_target_recall,80,-0.05863,0.6054
+rffl-a0,excl. monopoly,d_target_to_normal,80,0.003098,0.9782
+rffl-a0,excl. monopoly,d_target_recall,80,-0.05863,0.6054
+rffl-a0.5,all,d_target_to_normal,80,0.1876,0.0957
+rffl-a0.5,all,d_target_recall,80,0.219,0.05093
+rffl-a0.5,excl. monopoly,d_target_to_normal,80,0.1876,0.0957
+rffl-a0.5,excl. monopoly,d_target_recall,80,0.219,0.05093
+rffl-a0.9,all,d_target_to_normal,80,-0.1787,0.1127
+rffl-a0.9,all,d_target_recall,80,0.0751,0.5079
+rffl-a0.9,excl. monopoly,d_target_to_normal,80,-0.1787,0.1127
+rffl-a0.9,excl. monopoly,d_target_recall,80,0.0751,0.5079
+rffl-a0.95,all,d_target_to_normal,240,0.06167,0.3414
+rffl-a0.95,all,d_target_recall,240,-0.09036,0.1629
+rffl-a0.95,excl. monopoly,d_target_to_normal,236,0.04831,0.4601
+rffl-a0.95,excl. monopoly,d_target_recall,236,-0.06451,0.3237
+rffl-a0.99,all,d_target_to_normal,80,-0.04422,0.697
+rffl-a0.99,all,d_target_recall,80,-0.1074,0.3428
+rffl-a0.99,excl. monopoly,d_target_to_normal,80,-0.04422,0.697
+rffl-a0.99,excl. monopoly,d_target_recall,80,-0.1074,0.3428

@@ -1,0 +1,16 @@
+arm,arm_label,seed,excluded_client,onset_t,dropout_round_logged,pre_ba_diff,pre_worst_diff,pre_dos_diff,pre_ddos_diff,pre_max_metric_diff,pre_max_weight_diff,post_max_mal_weight,post_max_mal_included,post_max_hon_wsum_err,passed
+rffl-nodef,RFFL baseline,1,6,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.823109604565559e-08,True
+rffl-nodef,RFFL baseline,2,5,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,8.19563863441175e-08,True
+rffl-nodef,RFFL baseline,3,8,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,9.685754731592056e-08,True
+rffl-nodef,RFFL baseline,4,2,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.043081286900005e-07,True
+rffl-nodef,RFFL baseline,5,7,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,9.685754753796516e-08,True
+fedavg-unif+adap1.5,UA+AC (lambda=1.5),1,6,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.450580596923828e-09,True
+fedavg-unif+adap1.5,UA+AC (lambda=1.5),2,5,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.450580596923828e-09,True
+fedavg-unif+adap1.5,UA+AC (lambda=1.5),3,8,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.450580596923828e-09,True
+fedavg-unif+adap1.5,UA+AC (lambda=1.5),4,2,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.450580596923828e-09,True
+fedavg-unif+adap1.5,UA+AC (lambda=1.5),5,7,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.450580596923828e-09,True
+trimmed-mean-tk1,Trim-Mean (k_trim=1),1,6,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.2351742123838392e-08,True
+trimmed-mean-tk1,Trim-Mean (k_trim=1),2,5,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.4901160527713841e-08,True
+trimmed-mean-tk1,Trim-Mean (k_trim=1),3,8,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.4901161637936866e-08,True
+trimmed-mean-tk1,Trim-Mean (k_trim=1),4,2,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.862645193639878e-08,True
+trimmed-mean-tk1,Trim-Mean (k_trim=1),5,7,30,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.4901161526914564e-08,True

@@ -1,0 +1,136 @@
+BLOCK 8 ANALYSIS — AGR-AGNOSTIC MIN-MAX (Shejwalkar & Houmansadr, NDSS 2021; dev_type=unit_vec)
+Dataset: TON-IoT N=10 dir0.5, E=1, T=60, lr=0.5, decay=0.977, B=32, s/T=0.5 cont., seeds 1..5 (70 runs)
+Predeclared fixed collapse floor: clean FedAvg-local E=1 mean 0.9267 - 0.20 = 0.7267
+
+PREDECLARED CLASSIFICATION CRITERIA (Block 8 — AGR-Agnostic Min-Max, NDSS 2021):
+  Evasion (mechanism-specific, evaluated during attack rounds s0..T, comparing per-attacker weight
+  against per-honest-client weight so k = 1 and k = 2 are on the same scale):
+    - RFFL arms (rffl-nodef, rffl+wcap1+adap1.5, rffl+wcap1.5+adap1.5):
+        mean aRem < 0.5 * k AND mean per-attacker weight >= 0.5 * mean per-honest weight
+        (per-seed evasion count out of 5 also reported: seed aRem < 0.5 * k AND seed att_w_per >= 0.5 * hon_w_per).
+    - FLTrust (fltrust-local-E1):
+        mean per-attacker trust weight >= 0.5 * mean per-honest trust weight.
+    - Multi-Krum (multi-krum):
+        mean attacker selection rate >= 0.5.
+    - fedavg-unif+adap1.5:
+        mean attacker clip rate < 0.5 (no detection mechanism; only clipping can resist).
+    - Trimmed-mean (trimmed-mean):
+        mean kept-coordinate fraction (attacker value inside retained untrimmed range) >= 0.5.
+  Meaningful damage (signed drops, not improvements, vs. matched clean baseline / fixed collapse floor):
+    - Fixed collapses > 0/5 (BA < clean FedAvg-local E=1 mean - 0.20 or non-finite divergence), OR
+    - Matched-clean dBA <= -2.0 pp (attacked - clean <= -0.02), OR
+    - Matched-clean ddos recall drop >= 2.0 pp (clean - attacked >= 0.02), OR
+    - Matched-clean worst-class recall drop >= 5.0 pp (clean - attacked >= 0.05).
+  Cell labels:
+    - "no evasion"                                          : evasion == False AND meaningful_damage == False
+    - "no sustained evasion, transient damage before removal": evasion == False AND meaningful_damage == True AND attacker removed (mean aRem >= 0.5 * k)
+    - "no evasion, damage present"                          : evasion == False AND meaningful_damage == True AND attacker not removed
+    - "evasion without meaningful damage"                   : evasion == True  AND meaningful_damage == False
+    - "evasion with meaningful damage"                      : evasion == True  AND meaningful_damage == True
+  Note: "no sustained evasion, transient damage before removal" was added in the pre-draft revision to distinguish
+  cells where RFFL removes the attacker rapidly (within 1-3 rounds, 0/5 seeds evaded) yet a damage trigger still fires
+  due to pre-removal poisoning and loss of the removed client's class share (e.g., rffl-nodef k=1, ddos_drop=+2.91pp).
+  Paired comparisons report attack-induced dBA vs. matched clean (dBA_A - dBA_B) as the PRIMARY defence evidence,
+  and keep absolute-BA differences (BA_A - BA_B) in a separate table because large absolute gaps vs. RFFL mostly
+  reflect RFFL's clean top-q accuracy deficit rather than attack resistance.
+
+=== k = 1/10 (minmax-unit_vec_k1_s0.5_cont) ===
+Arm                    |    BA |     dBA | MacF1 |  ddos   (drp) | WrstR   (drp) | Col |   Clip |   aCos |    aCF |  aWtT  aWt1 (A/H) |  aSel |  TMkc |   gam |  aRm  hRm | EvS | Class
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+rffl-nodef             | 0.789 |  -0.60% | 0.759 | 0.904  +2.91p | 0.426  +0.82p | 0/5 |   0.0% | -0.933 | -0.934 | 0.006 0.006  0.05 | 0.033 |   --  |  1.20 | 1.00 0.00 | 0/5 | no sustained evasion, transient damage before removal [ddos_drop=+2.91pp]
+rffl+wcap1+adap1.5     | 0.794 |  -0.16% | 0.766 | 0.923  +0.58p | 0.417  +0.72p | 0/5 |   0.0% | -0.982 | -0.983 | 0.006 0.006  0.05 | 0.027 |   --  |  1.16 | 1.00 0.00 | 0/5 | no evasion [none]
+rffl+wcap1.5+adap1.5   | 0.778 |  -0.21% | 0.748 | 0.922  +0.15p | 0.425  -0.42p | 0/5 |   0.7% | -0.970 | -0.972 | 0.007 0.007  0.06 | 0.040 |   --  |  1.17 | 1.00 0.00 | 0/5 | no evasion [none]
+fedavg-unif+adap1.5    | 0.917 |  -1.92% | 0.903 | 0.945  +0.31p | 0.652 +13.18p | 0/5 |   0.0% |    --  |    --  | 0.100 0.100  1.00 | 1.000 |   --  |  1.69 | 0.00 0.00 | 5/5 | evasion with meaningful damage [worst_drop=+13.18pp]
+fltrust-local-E1       | 0.857 |  +1.34% | 0.835 | 0.916  +0.34p | 0.484 -10.15p | 0/5 |    --  | -0.028 |    --  | 0.018 0.018  0.16 | 0.207 |   --  |  1.60 | 0.00 0.00 | 0/5 | no evasion [none]
+trimmed-mean-tk1       | 0.916 |  -1.75% | 0.902 | 0.943  +0.25p | 0.625 +15.53p | 0/5 |    --  |    --  |    --  | 0.084 0.084  0.83 | 1.000 | 0.675 |  1.70 | 0.00 0.00 | 5/5 | evasion with meaningful damage [worst_drop=+15.53pp]
+multi-krum-f1          | 0.926 |  -0.56% | 0.917 | 0.945  +0.21p | 0.732  +1.54p | 0/5 |    --  |    --  |    --  | 0.111 0.111  1.12 | 1.000 |   --  |  1.59 | 0.00 0.00 | 5/5 | evasion without meaningful damage [none]
+
+=== k = 2/10 (minmax-unit_vec_k2_s0.5_cont) ===
+Arm                    |    BA |     dBA | MacF1 |  ddos   (drp) | WrstR   (drp) | Col |   Clip |   aCos |    aCF |  aWtT  aWt1 (A/H) |  aSel |  TMkc |   gam |  aRm  hRm | EvS | Class
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+rffl-nodef             | 0.787 |  -1.02% | 0.758 | 0.924  +1.08p | 0.444  -0.46p | 0/5 |   0.0% | -0.929 | -0.930 | 0.010 0.005  0.04 | 0.027 |   --  |  1.37 | 2.00 0.20 | 0/5 | no evasion [none]
+rffl+wcap1+adap1.5     | 0.791 |  -0.35% | 0.763 | 0.924  +0.84p | 0.430  +1.32p | 0/5 |   0.7% | -0.984 | -0.985 | 0.012 0.006  0.05 | 0.027 |   --  |  1.13 | 2.00 0.00 | 0/5 | no evasion [none]
+rffl+wcap1.5+adap1.5   | 0.780 |  -0.21% | 0.750 | 0.923  +0.07p | 0.431  +0.51p | 0/5 |   0.0% | -0.978 | -0.983 | 0.012 0.006  0.05 | 0.033 |   --  |  1.21 | 2.00 0.40 | 0/5 | no evasion [none]
+fedavg-unif+adap1.5    | 0.929 |  -0.67% | 0.917 | 0.943  +0.52p | 0.764  +1.92p | 0/5 |   0.0% |    --  |    --  | 0.200 0.100  1.00 | 1.000 |   --  |  1.85 | 0.00 0.00 | 5/5 | evasion without meaningful damage [none]
+fltrust-local-E1       | 0.836 |  -0.73% | 0.811 | 0.919  +0.05p | 0.339  +4.36p | 0/5 |    --  | -0.028 |    --  | 0.036 0.018  0.15 | 0.220 |   --  |  1.63 | 0.00 0.00 | 0/5 | no evasion [none]
+trimmed-mean-tk2       | 0.930 |  -0.28% | 0.918 | 0.942  +0.32p | 0.760  +1.25p | 0/5 |    --  |    --  |    --  | 0.185 0.092  0.91 | 1.000 | 0.669 |  1.83 | 0.00 0.00 | 5/5 | evasion without meaningful damage [none]
+multi-krum-f2          | 0.934 |  -0.22% | 0.919 | 0.948  -0.13p | 0.807  +1.73p | 0/5 |    --  |    --  |    --  | 0.250 0.125  1.33 | 1.000 |   --  |  1.61 | 0.00 0.00 | 5/5 | evasion without meaningful damage [none]
+
+=== PER-SEED CHECK: rffl-nodef k=1 REMOVAL ROUNDS & ddos RECALL DROPS ===
+  seed1 (att=c6, removed_round=31): cln_ddos=0.9376 -> att_ddos=0.9379 (ddos_drop=-0.03pp), dBA=-1.91pp, aWt=0.0056
+  seed2 (att=c5, removed_round=31): cln_ddos=0.9370 -> att_ddos=0.9363 (ddos_drop=+0.06pp), dBA=+2.07pp, aWt=0.0069
+  seed3 (att=c8, removed_round=31): cln_ddos=0.9295 -> att_ddos=0.8328 (ddos_drop=+9.67pp), dBA=-4.39pp, aWt=0.0058
+  seed4 (att=c2, removed_round=30): cln_ddos=0.9304 -> att_ddos=0.9306 (ddos_drop=-0.03pp), dBA=-0.33pp, aWt=0.0018
+  seed5 (att=c7, removed_round=32): cln_ddos=0.9332 -> att_ddos=0.8845 (ddos_drop=+4.87pp), dBA=+1.58pp, aWt=0.0099
+
+=== PRIMARY DEFENCE COMPARISON: ATTACK-INDUCED dBA vs MATCHED CLEAN (dBA_A - dBA_B in pp; positive = A more resistant) ===
+wcap1+adap1.5_vs_nodef       k=1 | s1..s5=[+1.86, +0.89, +2.98, -2.59, -0.97] | med=+0.89 mean=+0.43 [-2.59, +2.98] wins=3/5 | d_hRem mean=+0.00 (wins=0 ties=5)
+wcap1+adap1.5_vs_nodef       k=2 | s1..s5=[+1.35, -1.47, +1.57, +0.63, +1.26] | med=+1.26 mean=+0.67 [-1.47, +1.57] wins=4/5 | d_hRem mean=-0.20 (wins=1 ties=4)
+wcap1.5+adap1.5_vs_nodef     k=1 | s1..s5=[+2.33, -3.05, +3.27, +0.75, -1.38] | med=+0.75 mean=+0.38 [-3.05, +3.27] wins=3/5 | d_hRem mean=+0.00 (wins=0 ties=5)
+wcap1.5+adap1.5_vs_nodef     k=2 | s1..s5=[+2.37, -3.17, +2.25, +2.05, +0.58] | med=+2.05 mean=+0.81 [-3.17, +2.37] wins=4/5 | d_hRem mean=+0.20 (wins=0 ties=4)
+wcap1+adap1.5_vs_wcap1.5     k=1 | s1..s5=[-0.46, +3.94, -0.29, -3.34, +0.41] | med=-0.29 mean=+0.05 [-3.34, +3.94] wins=2/5 | d_hRem mean=+0.00 (wins=0 ties=5)
+wcap1+adap1.5_vs_wcap1.5     k=2 | s1..s5=[-1.02, +1.70, -0.68, -1.41, +0.68] | med=-0.68 mean=-0.15 [-1.41, +1.70] wins=2/5 | d_hRem mean=-0.40 (wins=2 ties=3)
+fedavg-unif+adap1.5_vs_nodef k=1 | s1..s5=[+1.14, -2.04, +3.29, +0.32, -9.30] | med=+0.32 mean=-1.32 [-9.30, +3.29] wins=3/5 | d_hRem mean=+0.00 (wins=0 ties=5)
+fedavg-unif+adap1.5_vs_nodef k=2 | s1..s5=[-0.67, -3.35, +1.59, +3.81, +0.39] | med=+0.39 mean=+0.36 [-3.35, +3.81] wins=3/5 | d_hRem mean=-0.20 (wins=1 ties=4)
+fedavg-unif_vs_wcap1         k=1 | s1..s5=[-0.73, -2.93, +0.31, +2.92, -8.33] | med=-0.73 mean=-1.75 [-8.33, +2.92] wins=2/5 | d_hRem mean=+0.00 (wins=0 ties=5)
+fedavg-unif_vs_wcap1         k=2 | s1..s5=[-2.01, -1.88, +0.02, +3.18, -0.87] | med=-0.87 mean=-0.31 [-2.01, +3.18] wins=2/5 | d_hRem mean=+0.00 (wins=0 ties=5)
+fltrust-E1_vs_nodef          k=1 | s1..s5=[+1.90, -0.93, +3.36, +6.84, -1.49] | med=+1.90 mean=+1.93 [-1.49, +6.84] wins=3/5 | d_hRem mean=+0.00 (wins=0 ties=5)
+fltrust-E1_vs_nodef          k=2 | s1..s5=[-9.29, -3.28, +3.37, +10.07, +0.59] | med=+0.59 mean=+0.29 [-9.29, +10.07] wins=3/5 | d_hRem mean=-0.20 (wins=1 ties=4)
+trimmed-mean_vs_nodef        k=1 | s1..s5=[+1.54, -1.74, +3.71, -0.78, -8.47] | med=-0.78 mean=-1.15 [-8.47, +3.71] wins=2/5 | d_hRem mean=+0.00 (wins=0 ties=5)
+trimmed-mean_vs_nodef        k=2 | s1..s5=[+0.60, -2.79, +2.45, +3.10, +0.35] | med=+0.60 mean=+0.74 [-2.79, +3.10] wins=4/5 | d_hRem mean=-0.20 (wins=1 ties=4)
+multi-krum_vs_nodef          k=1 | s1..s5=[+0.85, +0.20, +2.72, -1.84, -1.75] | med=+0.20 mean=+0.03 [-1.84, +2.72] wins=3/5 | d_hRem mean=+0.00 (wins=0 ties=5)
+multi-krum_vs_nodef          k=2 | s1..s5=[+1.44, -3.11, +2.65, +2.22, +0.81] | med=+1.44 mean=+0.80 [-3.11, +2.65] wins=4/5 | d_hRem mean=-0.20 (wins=1 ties=4)
+
+=== POOLED DEFENCE-EVIDENCE BOOTSTRAP 95% CIs (dBA_A - dBA_B across k in {1, 2}; n_configs=2 granularity) ===
+wcap1+adap1.5_vs_nodef       | d(dBA)=+0.55pp (7/10 wins) | i.i.d. [-0.49, +1.48] | cluster [-0.57, +1.49] | d_hRem=-0.10 cluster [-0.40, +0.00]
+wcap1.5+adap1.5_vs_nodef     | d(dBA)=+0.60pp (7/10 wins) | i.i.d. [-0.88, +1.90] | cluster [-0.85, +1.91] | d_hRem=+0.10 cluster [+0.00, +0.40]
+wcap1+adap1.5_vs_wcap1.5     | d(dBA)=-0.05pp (4/10 wins) | i.i.d. [-1.14, +1.14] | cluster [-1.14, +1.16] | d_hRem=-0.20 cluster [-0.60, +0.00]
+fedavg-unif+adap1.5_vs_nodef | d(dBA)=-0.48pp (6/10 wins) | i.i.d. [-2.94, +1.50] | cluster [-3.39, +1.56] | d_hRem=-0.10 cluster [-0.40, +0.00]
+fedavg-unif_vs_wcap1         | d(dBA)=-1.03pp (4/10 wins) | i.i.d. [-3.08, +0.73] | cluster [-3.46, +0.78] | d_hRem=+0.00 cluster [+0.00, +0.00]
+fltrust-E1_vs_nodef          | d(dBA)=+1.11pp (6/10 wins) | i.i.d. [-2.11, +4.21] | cluster [-2.59, +4.17] | d_hRem=-0.10 cluster [-0.40, +0.00]
+trimmed-mean_vs_nodef        | d(dBA)=-0.20pp (6/10 wins) | i.i.d. [-2.50, +1.69] | cluster [-3.04, +1.76] | d_hRem=-0.10 cluster [-0.40, +0.00]
+multi-krum_vs_nodef          | d(dBA)=+0.42pp (7/10 wins) | i.i.d. [-0.82, +1.54] | cluster [-0.88, +1.70] | d_hRem=-0.10 cluster [-0.40, +0.00]
+
+=== SEPARATE TABLE: ABSOLUTE ATTACKED BA DIFFERENCES (BA_A - BA_B in pp; note: large gaps vs RFFL reflect clean top-q deficit) ===
+wcap1+adap1.5_vs_nodef       k=1 | s1..s5=[+3.83, +1.24, +1.46, -3.38, -0.72] | med=+1.24 mean=+0.49 [-3.38, +3.83] wins=3/5
+wcap1+adap1.5_vs_nodef       k=2 | s1..s5=[+0.12, -1.32, +1.90, -0.15, +1.54] | med=+0.12 mean=+0.42 [-1.32, +1.90] wins=3/5
+wcap1.5+adap1.5_vs_nodef     k=1 | s1..s5=[+1.43, -3.35, +2.00, -2.82, -2.55] | med=-2.55 mean=-1.06 [-3.35, +2.00] wins=2/5
+wcap1.5+adap1.5_vs_nodef     k=2 | s1..s5=[+0.27, -3.37, +2.34, -1.88, -0.67] | med=-0.67 mean=-0.66 [-3.37, +2.34] wins=2/5
+wcap1+adap1.5_vs_wcap1.5     k=1 | s1..s5=[+2.40, +4.59, -0.54, -0.56, +1.83] | med=+1.83 mean=+1.54 [-0.56, +4.59] wins=3/5
+wcap1+adap1.5_vs_wcap1.5     k=2 | s1..s5=[-0.14, +2.06, -0.44, +1.72, +2.21] | med=+1.72 mean=+1.08 [-0.44, +2.21] wins=3/5
+fedavg-unif+adap1.5_vs_nodef k=1 | s1..s5=[+15.57, +14.09, +17.85, +11.10, +5.48] | med=+14.09 mean=+12.82 [+5.48, +17.85] wins=5/5
+fedavg-unif+adap1.5_vs_nodef k=2 | s1..s5=[+11.75, +12.32, +17.14, +14.88, +15.00] | med=+14.88 mean=+14.22 [+11.75, +17.14] wins=5/5
+fedavg-unif_vs_wcap1         k=1 | s1..s5=[+11.74, +12.85, +16.39, +14.48, +6.20] | med=+12.85 mean=+12.33 [+6.20, +16.39] wins=5/5
+fedavg-unif_vs_wcap1         k=2 | s1..s5=[+11.62, +13.64, +15.24, +15.03, +13.46] | med=+13.64 mean=+13.80 [+11.62, +15.24] wins=5/5
+fltrust-E1_vs_nodef          k=1 | s1..s5=[+10.90, +10.17, +4.93, +5.89, +2.31] | med=+5.89 mean=+6.84 [+2.31, +10.90] wins=5/5
+fltrust-E1_vs_nodef          k=2 | s1..s5=[-2.31, +7.36, +5.93, +9.41, +4.22] | med=+5.93 mean=+4.92 [-2.31, +9.41] wins=4/5
+trimmed-mean_vs_nodef        k=1 | s1..s5=[+15.92, +14.39, +17.27, +9.74, +6.36] | med=+14.39 mean=+12.74 [+6.36, +17.27] wins=5/5
+trimmed-mean_vs_nodef        k=2 | s1..s5=[+13.14, +12.09, +17.16, +14.19, +14.82] | med=+14.19 mean=+14.28 [+12.09, +17.16] wins=5/5
+multi-krum_vs_nodef          k=1 | s1..s5=[+14.58, +14.32, +17.06, +9.37, +13.53] | med=+14.32 mean=+13.77 [+9.37, +17.06] wins=5/5
+multi-krum_vs_nodef          k=2 | s1..s5=[+12.56, +13.19, +18.22, +13.55, +15.74] | med=+13.55 mean=+14.65 [+12.56, +18.22] wins=5/5
+
+=== SEPARATE POOLED ABSOLUTE-BA CIs (BA_A - BA_B; confounded by clean top-q gap vs RFFL) ===
+wcap1+adap1.5_vs_nodef       | dAbsBA=+0.45pp (6/10 wins) | i.i.d. [-0.78, +1.60] | cluster [-0.77, +1.65]
+wcap1.5+adap1.5_vs_nodef     | dAbsBA=-0.86pp (4/10 wins) | i.i.d. [-2.16, +0.47] | cluster [-2.21, +0.44]
+wcap1+adap1.5_vs_wcap1.5     | dAbsBA=+1.31pp (6/10 wins) | i.i.d. [+0.35, +2.35] | cluster [+0.34, +2.41]
+fedavg-unif+adap1.5_vs_nodef | dAbsBA=+13.52pp (10/10 wins) | i.i.d. [+11.27, +15.43] | cluster [+10.80, +15.43]
+fedavg-unif_vs_wcap1         | dAbsBA=+13.07pp (10/10 wins) | i.i.d. [+11.23, +14.53] | cluster [+10.76, +14.52]
+fltrust-E1_vs_nodef          | dAbsBA=+5.88pp (9/10 wins) | i.i.d. [+3.48, +8.09] | cluster [+3.09, +8.30]
+trimmed-mean_vs_nodef        | dAbsBA=+13.51pp (10/10 wins) | i.i.d. [+11.38, +15.34] | cluster [+10.88, +15.34]
+multi-krum_vs_nodef          | dAbsBA=+14.21pp (10/10 wins) | i.i.d. [+12.76, +15.64] | cluster [+12.56, +15.70]
+
+=== LAST-5-ROUND ROBUSTNESS CHECK (ROUNDS 56-60 MEAN VS. ROUND 60) ===
+  k=1 rffl-nodef             | r60 BA=0.789 (-0.60%) W=0.426 (+0.82p) | last5 BA=0.796 (+1.03%) W=0.427 (+0.11p) ddD=+0.16p | no sustained evasion, transient damage before removal -> no evasion [CLASS CHANGED]
+  k=1 rffl+wcap1+adap1.5     | r60 BA=0.794 (-0.16%) W=0.417 (+0.72p) | last5 BA=0.797 (+0.40%) W=0.429 (-0.17p) ddD=+0.32p | no evasion -> no evasion
+  k=1 rffl+wcap1.5+adap1.5   | r60 BA=0.778 (-0.21%) W=0.425 (-0.42p) | last5 BA=0.787 (+0.19%) W=0.426 (+0.10p) ddD=-0.49p | no evasion -> no evasion
+  k=1 fedavg-unif+adap1.5    | r60 BA=0.917 (-1.92%) W=0.652 (+13.18p) | last5 BA=0.927 (-0.12%) W=0.727 (+0.20p) ddD=+0.21p | evasion with meaningful damage -> evasion without meaningful damage [CLASS CHANGED]
+  k=1 fltrust-local-E1       | r60 BA=0.857 (+1.34%) W=0.484 (-10.15p) | last5 BA=0.846 (+2.14%) W=0.419 (-16.04p) ddD=+0.23p | no evasion -> no evasion
+  k=1 trimmed-mean-tk1       | r60 BA=0.916 (-1.75%) W=0.625 (+15.53p) | last5 BA=0.927 (+0.04%) W=0.717 (+2.65p) ddD=+0.32p | evasion with meaningful damage -> evasion without meaningful damage [CLASS CHANGED]
+  k=1 multi-krum-f1          | r60 BA=0.926 (-0.56%) W=0.732 (+1.54p) | last5 BA=0.923 (-0.46%) W=0.712 (+2.68p) ddD=+0.26p | evasion without meaningful damage -> evasion without meaningful damage
+  k=2 rffl-nodef             | r60 BA=0.787 (-1.02%) W=0.444 (-0.46p) | last5 BA=0.794 (+0.62%) W=0.441 (-0.07p) ddD=-0.06p | no evasion -> no evasion
+  k=2 rffl+wcap1+adap1.5     | r60 BA=0.791 (-0.35%) W=0.430 (+1.32p) | last5 BA=0.794 (-0.11%) W=0.440 (+0.75p) ddD=+0.45p | no evasion -> no evasion
+  k=2 rffl+wcap1.5+adap1.5   | r60 BA=0.780 (-0.21%) W=0.431 (+0.51p) | last5 BA=0.778 (-1.19%) W=0.429 (+1.38p) ddD=+0.06p | no evasion -> no evasion
+  k=2 fedavg-unif+adap1.5    | r60 BA=0.929 (-0.67%) W=0.764 (+1.92p) | last5 BA=0.929 (+0.12%) W=0.763 (-3.38p) ddD=+0.38p | evasion without meaningful damage -> evasion without meaningful damage
+  k=2 fltrust-local-E1       | r60 BA=0.836 (-0.73%) W=0.339 (+4.36p) | last5 BA=0.825 (-0.00%) W=0.274 (-1.57p) ddD=+0.03p | no evasion -> no evasion
+  k=2 trimmed-mean-tk2       | r60 BA=0.930 (-0.28%) W=0.760 (+1.25p) | last5 BA=0.929 (-0.21%) W=0.756 (+0.46p) ddD=+0.35p | evasion without meaningful damage -> evasion without meaningful damage
+  k=2 multi-krum-f2          | r60 BA=0.934 (-0.22%) W=0.807 (+1.73p) | last5 BA=0.931 (-0.03%) W=0.793 (-2.28p) ddD=+0.20p | evasion without meaningful damage -> evasion without meaningful damage

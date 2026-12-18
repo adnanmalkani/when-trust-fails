@@ -1,0 +1,44 @@
+=== Block 4 Analysis: TON-IoT Naturalistic Source-IP Partition (N=9 retained clients) ===
+Pre-flight audit: 9 retained / 42 omitted IPs | 123198/137141 train rows (89.83%) | NMI(client_id, label)=0.6196 | src_ip/dst_ip excluded from features=True
+Fixed collapse floor (clean src-ip FedAvg-local - 0.20): 0.5455 (ref=0.7455)
+
+1. INTRINSIC CLEAN-CONDITION PERFORMANCE (N=9 src-ip):
+method            n  clnBA  clnF1  uIP_BA col  hRem  ftCos  ftZtr
+fedavg-local      5  0.745  0.729   0.221   0  0.00   +nan    nan
+rffl-base         5  0.209  0.108   0.163   5  7.00   +nan    nan
+rffl+adap1.5      5  0.205  0.104   0.162   5  7.00   +nan    nan
+rffl+wcap1        5  0.211  0.109   0.171   5  6.00   +nan    nan
+rffl+combo        5  0.195  0.100   0.151   5  2.00   +nan    nan
+rffl-agg          5  0.507  0.375   0.205   5  6.80   +nan    nan
+fltrust-loc-E1    5  0.606  0.560   0.299   1  0.00  +0.03  0.000
+
+2. ATTACK-INDUCED PERFORMANCE (N=9 src-ip; matched-clean dBA + fixed collapses):
+atk s/T method            n  attBA     dBA  uIP_BA col  hRem aRem   aWt   aCos    aCF  tRec
+MR    0 fedavg-local      5  0.568  -17.7%   0.245   1  0.00    0  0.21   +nan   +nan  0.03
+MR    0 rffl-base         5  0.169   -0.8%   0.158   5  7.00    0  0.44  +0.75  +0.13  0.11
+MR    0 rffl+adap1.5      5  0.131   -4.3%   0.149   5  7.00    0  0.49  +0.88  +0.37  0.03
+MR    0 rffl+wcap1        5  0.173   -0.4%   0.165   5  6.00    0  0.27  +0.77  +0.12  0.11
+MR    0 rffl+combo        5  0.169   +0.2%   0.158   5  2.00    0  0.13  +0.55  +0.12  0.11
+MR    0 rffl-agg          5  0.456   -5.2%   0.325   5  6.80    0  0.42  +0.71  -0.00  0.03
+MR    0 fltrust-loc-E1    5  0.582   -2.4%   0.274   1  0.00    0  0.14  +0.07   +nan  0.55
+MR  0.5 fedavg-local      5  0.565  -18.1%   0.218   1  0.00    0  0.21   +nan   +nan  0.15
+MR  0.5 rffl-base         5  0.172   -0.5%   0.160   5  7.00    0  0.49  +0.81  +0.17  0.10
+MR  0.5 rffl+adap1.5      5  0.131   -4.3%   0.145   5  7.00    0  0.54  +0.97  +0.48  0.03
+MR  0.5 rffl+wcap1        5  0.171   -0.6%   0.161   5  6.20    0  0.33  +0.87  +0.19  0.11
+MR  0.5 rffl+combo        5  0.168   +0.1%   0.158   5  2.00    0  0.14  +0.57  +0.13  0.10
+MR  0.5 rffl-agg          5  0.410   -9.7%   0.301   5  6.40    0  0.48  +0.76  -0.12  0.00
+MR  0.5 fltrust-loc-E1    5  0.560   -4.6%   0.288   2  0.00    0  0.14  +0.05   +nan  0.47
+SF  0.5 fedavg-local      5  0.720   -2.5%   0.220   0  0.00    0  0.21   +nan   +nan  0.79
+SF  0.5 rffl-base         5  0.163   -1.4%   0.161   5  7.00    4  0.29  +0.23  -0.05  0.11
+SF  0.5 rffl+adap1.5      5  0.160   -1.4%   0.160   5  7.00    4  0.25  +0.21  -0.05  0.07
+SF  0.5 rffl+wcap1        5  0.177   +0.1%   0.161   5  6.20    0  0.34  +0.43  -0.04  0.12
+SF  0.5 rffl+combo        5  0.169   +0.2%   0.158   5  2.00    0  0.14  +0.38  -0.15  0.10
+SF  0.5 rffl-agg          5  0.344  -16.3%   0.156   5  7.20    0  0.47  +0.63  -0.36  0.97
+SF  0.5 fltrust-loc-E1    5  0.563   -4.3%   0.324   2  0.00    0  0.00  -0.16   +nan  0.44
+LF  0.5 fedavg-local      5  0.724   -2.2%   0.284   0  0.00    0  0.21   +nan   +nan  0.73
+LF  0.5 rffl-base         5  0.169   -0.7%   0.161   5  7.00    0  0.39  +0.50  +0.15  0.12
+LF  0.5 rffl+adap1.5      5  0.175   +0.1%   0.161   5  7.00    0  0.39  +0.52  +0.16  0.11
+LF  0.5 rffl+wcap1        5  0.179   +0.2%   0.161   5  6.00    0  0.33  +0.60  +0.07  0.12
+LF  0.5 rffl+combo        5  0.167   +0.0%   0.158   5  2.00    0  0.14  +0.57  +0.13  0.10
+LF  0.5 rffl-agg          5  0.492   -1.5%   0.224   5  6.80    0  0.38  +0.41  -0.24  0.77
+LF  0.5 fltrust-loc-E1    5  0.544   -6.2%   0.325   2  0.00    0  0.14  +0.06   +nan  0.20

@@ -1,0 +1,5 @@
+# Python 3.10.15 (Homebrew); torch and numpy pinned to the same versions as ../fltrust_pt/.venv
+torch==2.14.1
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.7.2

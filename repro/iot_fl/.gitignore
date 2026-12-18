@@ -1,0 +1,14 @@
+# data and results live outside this repo (../datasets/processed, IOT_results); these guard against copies
+datasets/
+data/
+processed/
+IOT_results/
+*.npy
+*.npz
+*.csv
+*.parquet
+
+# environment and bytecode
+.venv/
+__pycache__/
+*.pyc

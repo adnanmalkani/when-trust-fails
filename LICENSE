@@ -1,0 +1,57 @@
+MIT License
+
+Copyright (c) 2026 Adnan Malkani and Arnab Kumar Biswas
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Third-Party Attribution and Licensing Notes
+------------------------------------------------------------------------------
+
+1. RFFL (Robust and Fair Federated Learning):
+   Original repository: https://github.com/XinyiYS/Robust-and-Fair-Federated-Learning
+   Reference commit: 1bd73d7af8e5faf825018778e7a21412fa6584d0
+   Upstream license: CC0 1.0 Universal (Public Domain Dedication).
+   Paper: X. Xu and L. Lyu, "A Reputation Mechanism Is All You Need:
+   Collaborative Fairness and Adversarial Robustness in Federated Learning,"
+   ICML Workshop on Federated Learning for User Privacy and Data
+   Confidentiality, 2021.
+   The minimal indexing/weighting/active-set patch in patches/rffl/ is derived
+   against commit 1bd73d7 with attribution; our IoT benchmark runner in
+   repro/iot_fl/ is an independent PyTorch implementation.
+
+2. FLTrust:
+   Paper: X. Cao, M. Fang, J. Liu, and N. Z. Gong, "FLTrust: Byzantine-robust
+   Federated Learning via Trust Bootstrapping," NDSS 2021.
+   Upstream MXNet demonstration code carries no license header and is NOT
+   redistributed in this repository. All FLTrust implementations in
+   repro/fltrust_pt/ and repro/iot_fl/ are clean-room PyTorch implementations
+   written from the published NDSS 2021 specification.
+
+3. AGR-Agnostic Min-Max Attack:
+   Paper: V. Shejwalkar and A. Houmansadr, "Manipulating the Byzantine:
+   Optimizing Model Poisoning Attacks and Defenses for Federated Learning,"
+   NDSS 2021 (reference repository commit f2879cd).
+   Our PyTorch implementation in repro/iot_fl/iot_fl/attacks.py is a
+   clean-room implementation verified against Eq. (6) and Algorithm 1.
+
+4. Third-Party Datasets (Not Redistributed):
+   TON-IoT, Edge-IIoTset, MNIST, and FashionMNIST are governed by their
+   respective upstream licenses and are NOT redistributed in this repository.
+   See README.md for official download links.

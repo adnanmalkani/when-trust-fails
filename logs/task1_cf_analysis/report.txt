@@ -1,0 +1,46 @@
+Task 1: Self-Reinforcing Trust Diagnostic (RFFL Scaled Model Replacement on TON-IoT)
+======================================================================================
+Runs analysed: 80 (16 cells x 5 seeds).
+Tier 2 byte-for-byte parity check: 80/80 exact matches (0 mismatches).
+
+Overall summary across all 80 runs (median [IQR]):
+  Attacker ordinary cos (during attack)     : +0.6862 [+0.6423, +0.7387]
+  Attacker counterfactual cos (during)      : +0.2958 [+0.2333, +0.3285]
+  Self-reinforcement lift (cos - cos_cf)    : +0.3853 [+0.3296, +0.4816]
+  Attacker ordinary cos (late rounds 50-59) : +0.8476 [+0.7980, +0.9002]
+  Attacker counterfactual cos (rounds 50-59): +0.4273 [+0.3462, +0.5080]
+  Self-reinforcement lift (rounds 50-59)    : +0.4072 [+0.3092, +0.5201]
+  Post-clip norm ratio att/honest (late 10) : +3.1715 [+2.5862, +3.7601]
+  Attacker trust ratio vs clean (during)    : +1.3876 [+1.1704, +1.7827]
+  Attacker weight ratio vs clean (during)   : +1.3735 [+1.1662, +1.7710]
+  Attacked - matched clean BA (pp)          : -5.0495 [-8.2347, -2.0438]
+  Pre-attack baseline (s/T=0.5, 50 runs)    : cos +0.4826, cos_cf +0.2699, lift +0.1802
+  Rounds with lift > 0 (median across runs) : 100.0%
+  Rounds with cos>0 & cos_cf<=0 (sign flip) : 0.0% (mean 0.7%)
+  Runs with all honest weight = 0 (cf NaN)  : 1/80 (total 7 attack rounds)
+    - N=10 dir0.5 arep=0.5 s/T=0.5 seed=5: 7 NaN rounds, hon_removed=9/9
+
+Collapse counts across 80 runs (clean intrinsic vs attacked separated):
+  Clean RFFL (predeclared fixed rule < FedAvg - 0.20) : 2/80
+  Attacked RFFL (predeclared fixed rule)              : 15/80
+  Attacked RFFL (drop > 20 pp vs matched clean RFFL)  : 1/80
+
+Per-cell table (median over 5 seeds):
+ N   part arep  s/T |    cos cos_cf   lift | late_c late_cf l_lift | sgnFlp nRatL tr/cln | clnBA attBA  dBApp | clnC fixC relC
+------------------------------------------------------------------------------------------------------------------------------
+ 5 dir0.5 0.95    0 | +0.690 +0.171 +0.493 | +0.894  +0.271 +0.637 |    0%  2.69   1.32 | 0.796 0.782   -2.5 |  1/5  2/5  0/5
+ 5 dir0.5 0.95  0.5 | +0.796 +0.215 +0.537 | +0.888  +0.342 +0.602 |    0%  2.73   1.40 | 0.796 0.747   -5.0 |  1/5  2/5  0/5
+ 5    iid 0.95    0 | +0.645 +0.312 +0.335 | +0.845  +0.510 +0.333 |    0%  2.03   1.07 | 0.918 0.807   -9.9 |  0/5  0/5  0/5
+ 5    iid 0.95  0.5 | +0.692 +0.330 +0.361 | +0.846  +0.556 +0.290 |    0%  1.95   1.13 | 0.918 0.726  -13.7 |  0/5  3/5  1/5
+10 dir0.5 0.50  0.5 | +0.830 +0.289 +0.533 | +0.909  +0.402 +0.525 |    0%  3.65   2.66 | 0.786 0.759   -1.6 |  0/5  1/5  0/5
+10 dir0.5 0.95    0 | +0.675 +0.229 +0.429 | +0.893  +0.412 +0.495 |    0%  3.43   1.45 | 0.800 0.740   -5.6 |  0/5  2/5  0/5
+10 dir0.5 0.95  0.5 | +0.824 +0.218 +0.557 | +0.916  +0.303 +0.591 |    0%  3.54   1.84 | 0.800 0.746   -5.7 |  0/5  1/5  0/5
+10 dir0.5 0.99  0.5 | +0.727 +0.178 +0.478 | +0.854  +0.248 +0.530 |    0%  4.09   1.34 | 0.786 0.775   -1.1 |  0/5  0/5  0/5
+10    iid 0.50  0.5 | +0.686 +0.307 +0.347 | +0.782  +0.502 +0.299 |    0%  2.72   1.35 | 0.885 0.859   -2.3 |  0/5  0/5  0/5
+10    iid 0.95    0 | +0.591 +0.299 +0.300 | +0.826  +0.432 +0.397 |    0%  2.53   1.19 | 0.912 0.852   -6.1 |  0/5  0/5  0/5
+10    iid 0.95  0.5 | +0.683 +0.328 +0.365 | +0.803  +0.495 +0.307 |    0%  2.60   1.36 | 0.912 0.801  -11.1 |  0/5  1/5  0/5
+10    iid 0.99  0.5 | +0.621 +0.302 +0.323 | +0.758  +0.394 +0.340 |    0%  2.90   1.14 | 0.918 0.828   -9.0 |  0/5  0/5  0/5
+20 dir0.5 0.95    0 | +0.668 +0.281 +0.405 | +0.915  +0.439 +0.479 |    0%  4.79   2.24 | 0.768 0.717   -5.0 |  0/5  3/5  0/5
+20 dir0.5 0.95  0.5 | +0.808 +0.367 +0.455 | +0.894  +0.427 +0.473 |    0%  4.86   2.52 | 0.768 0.746   -2.0 |  0/5  0/5  0/5
+20    iid 0.95    0 | +0.559 +0.280 +0.274 | +0.798  +0.441 +0.358 |    0%  3.34   1.47 | 0.858 0.848   -0.3 |  0/5  0/5  0/5
+20    iid 0.95  0.5 | +0.676 +0.312 +0.362 | +0.778  +0.454 +0.337 |    0%  3.42   1.78 | 0.858 0.828   -4.4 |  0/5  0/5  0/5

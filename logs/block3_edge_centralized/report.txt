@@ -1,0 +1,71 @@
+=== Block 3: Edge-IIoTset Centralized Upper-Bound & Duplicate-Consolidation Audit (v1) ===
+
+1. Contradictory Duplicate Feature-Vector Counts & Empirical Bayes Ceilings:
+task        split         rows   vecs  conf_v  conf_v%  conf_r  conf_r% AccOpt_Acc AccOpt_BA  BAOpt_BA
+binary      train_val   125588  12966      48    0.37%   72254   57.53%     0.9032    0.7075    0.8158
+binary      test         31398   3773      23    0.61%   18461   58.80%     0.9034    0.7079    0.8166
+binary      all         156986  15688      66    0.42%   94361   60.11%     0.9032    0.7073    0.8158
+multiclass  train_val   125588  12966      82    0.63%   88470   70.44%     0.6050    0.5575    0.5646
+multiclass  test         31398   3773      44    1.17%   21711   69.15%     0.6059    0.5570    0.5663
+multiclass  all         156986  15688      98    0.62%  110764   70.56%     0.6051    0.5573    0.5645
+
+2. Centralized Models on Untouched Test Split — BINARY:
+regime                model                 tr_rows  rem/rel     Acc      BA   MacF1    NFPR
+original              LogisticRegression     125588        0  0.8869  0.6520  0.6986  0.6883
+original              DecisionTree_tuned     125588        0  0.9023  0.7048  0.7575  0.5811
+original              RandomForest           125588        0  0.9017  0.7030  0.7556  0.5848
+original              HistGradientBoosting   125588        0  0.8997  0.6954  0.7478  0.6006
+original              MLP_FL_arch            125588        0  0.8940  0.6919  0.7392  0.6008
+drop_conflicts        LogisticRegression      53334    72254  0.8792  0.6338  0.6745  0.7216
+drop_conflicts        DecisionTree_tuned      53334    72254  0.8891  0.6528  0.7012  0.6895
+drop_conflicts        RandomForest            53334    72254  0.8886  0.6426  0.6906  0.7136
+drop_conflicts        HistGradientBoosting    53334    72254  0.8914  0.6517  0.7022  0.6955
+drop_conflicts        MLP_FL_arch             53334    72254  0.8834  0.6364  0.6802  0.7214
+majority_consolidate  LogisticRegression     125588    12154  0.8890  0.6625  0.7102  0.6656
+majority_consolidate  DecisionTree_tuned     125588    12154  0.9022  0.7048  0.7574  0.5811
+majority_consolidate  RandomForest           125588    12154  0.9016  0.7028  0.7554  0.5852
+majority_consolidate  HistGradientBoosting   125588    12154  0.9000  0.7007  0.7521  0.5881
+majority_consolidate  MLP_FL_arch            125588    12154  0.8939  0.6919  0.7392  0.6006
+
+   Per-class recall (binary, best original model = DecisionTree_tuned vs MLP_FL_arch):
+   class                     supp orig_best drop_best cons_best  orig_MLP  drop_MLP  cons_MLP
+   Normal                    4860    0.4189    0.3105    0.4189    0.3992    0.2786    0.3994
+   Attack                   26538    0.9908    0.9950    0.9907    0.9846    0.9942    0.9845
+
+2. Centralized Models on Untouched Test Split — MULTICLASS:
+regime                model                 tr_rows  rem/rel     Acc      BA   MacF1    NFPR
+original              LogisticRegression     125588        0  0.5241  0.4770  0.4425  0.2276
+original              DecisionTree_tuned     125588        0  0.6044  0.5560  0.5747  0.1206
+original              RandomForest           125588        0  0.6031  0.5550  0.5730  0.1226
+original              HistGradientBoosting   125588        0  0.5964  0.4812  0.4939  0.1399
+original              MLP_FL_arch            125588        0  0.5654  0.5255  0.5287  0.2276
+drop_conflicts        LogisticRegression      37118    88470  0.3393  0.3943  0.3470  0.6967 [missing: Port_Scanning]
+drop_conflicts        DecisionTree_tuned      37118    88470  0.4015  0.3694  0.3698  0.0747 [missing: Port_Scanning]
+drop_conflicts        RandomForest            37118    88470  0.3244  0.3477  0.3074  0.6881 [missing: Port_Scanning]
+drop_conflicts        HistGradientBoosting    37118    88470  0.3048  0.3286  0.2618  0.6899 [missing: Port_Scanning]
+drop_conflicts        MLP_FL_arch             37118    88470  0.3296  0.3564  0.3421  0.6979 [missing: Port_Scanning]
+majority_consolidate  LogisticRegression     125588    49603  0.5604  0.5066  0.4913  0.1656
+majority_consolidate  DecisionTree_tuned     125588    49603  0.6044  0.5560  0.5746  0.1206
+majority_consolidate  RandomForest           125588    49603  0.6039  0.5556  0.5741  0.1222
+majority_consolidate  HistGradientBoosting   125588    49603  0.5886  0.5397  0.5519  0.1265
+majority_consolidate  MLP_FL_arch            125588    49603  0.5758  0.5344  0.5430  0.2019
+
+   Per-class recall (multiclass, best original model = DecisionTree_tuned vs MLP_FL_arch):
+   class                     supp orig_best drop_best cons_best  orig_MLP  drop_MLP  cons_MLP
+   Backdoor                  2039    0.4017    0.0736    0.4017    0.3816    0.1545    0.3276
+   DDoS_HTTP                 2112    0.3352    0.3485    0.3352    0.2495    0.7079    0.3172
+   DDoS_ICMP                 2818    0.9993    0.9993    0.9993    0.9957    0.9957    0.9954
+   DDoS_TCP                  2050    0.6073    0.6073    0.6073    1.0000    0.6073    0.6073
+   DDoS_UDP                  2900    1.0000    0.0907    1.0000    1.0000    0.0907    1.0000
+   Fingerprinting             200    0.1400    0.1400    0.1400    0.1400    0.1950    0.1400
+   MITM                        80    0.9875    0.9750    0.9875    0.9875    0.9875    0.9875
+   Normal                    4860    0.8794    0.9253    0.8794    0.7724    0.3021    0.7981
+   Password                  1998    0.1612    0.1096    0.1612    0.1291    0.1096    0.1612
+   Port_Scanning             2014    0.9593    0.0000    0.9593    0.4692    0.0000    0.9593
+   Ransomware                2185    0.4005    0.0000    0.4005    0.3771    0.0000    0.3579
+   SQL_injection             2062    0.3356    0.1600    0.3356    0.3356    0.1605    0.3356
+   Uploading                 2054    0.1222    0.1071    0.1222    0.1378    0.1076    0.1047
+   Vulnerability_scanner     2015    0.8407    0.8362    0.8402    0.8273    0.8303    0.8268
+   XSS                       2011    0.1701    0.1686    0.1701    0.0796    0.0970    0.0970
+
+Elapsed: 64.4s | Outputs: ../../logs/block3_edge_centralized

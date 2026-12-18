@@ -1,0 +1,69 @@
+=== Block 2 Analysis: Full Corrected RFFL vs. Aggregation-Only RFFL (rffl-agg) ===
+
+1. INTRINSIC CLEAN-CONDITION COMPARISON:
+ N part   arep def       alg        n  clnBA  clnF1 col  hRem
+ 5 iid    0.95 base      rffl       5  0.890  0.872   0  0.00
+ 5 iid    0.95 base      rffl-agg   5  0.953  0.937   0  0.00
+ 5 dir0.5 0.95 base      rffl       5  0.790  0.754   1  0.00
+ 5 dir0.5 0.95 base      rffl-agg   5  0.931  0.912   0  0.20
+10 iid    0.95 base      rffl       5  0.912  0.902   0  0.00
+10 iid    0.95 base      rffl-agg   5  0.953  0.938   0  0.00
+10 dir0.5 0.95 base      rffl       5  0.801  0.774   0  0.00
+10 dir0.5 0.95 base      rffl-agg   5  0.921  0.918   0  0.20
+10 dir0.1 0.95 base      rffl       5  0.435  0.316   5  2.80
+10 dir0.1 0.95 base      rffl-agg   5  0.750  0.735   0  4.60
+10 dir0.5  0.5 base      rffl       5  0.790  0.763   0  1.80
+10 dir0.5  0.5 base      rffl-agg   5  0.881  0.885   0  6.40
+10 dir0.5 0.95 adap-1.5  rffl       5  0.795  0.767   0  0.20
+10 dir0.5 0.95 adap-1.5  rffl-agg   5  0.890  0.878   0  0.40
+10 dir0.5 0.95 wcap-1    rffl       5  0.792  0.764   0  0.00
+10 dir0.5 0.95 wcap-1    rffl-agg   5  0.931  0.919   0  0.00
+20 iid    0.95 base      rffl       5  0.860  0.847   0  0.60
+20 iid    0.95 base      rffl-agg   5  0.942  0.929   0  0.20
+20 dir0.5 0.95 base      rffl       5  0.769  0.734   0  0.40
+20 dir0.5 0.95 base      rffl-agg   5  0.926  0.917   0  1.80
+
+2. ATTACK-INDUCED COMPARISON (matched-clean dBA + fixed collapses):
+ N part   arep def      atk s/T alg        n  attBA     dBA col  hRem aRem   aWt   aCos    aCF  tRec
+ 5 iid    0.95 base     MR    0 rffl       5  0.801   -8.7%   0  0.00    0  0.21  +0.64  +0.30  0.93
+ 5 iid    0.95 base     MR    0 rffl-agg   5  0.857   -9.6%   0  0.00    0  0.19  +0.60  +0.15  0.06
+ 5 iid    0.95 base     MR  0.5 rffl       5  0.741  -14.7%   3  0.00    0  0.22  +0.70  +0.34  0.92
+ 5 iid    0.95 base     MR  0.5 rffl-agg   5  0.854   -9.9%   0  0.00    0  0.23  +0.60  -0.16  0.06
+ 5 dir0.5 0.95 base     MR    0 rffl       5  0.767   -2.0%   2  0.00    0  0.25  +0.69  +0.22  0.89
+ 5 dir0.5 0.95 base     MR    0 rffl-agg   5  0.857   -7.3%   1  0.20    0  0.21  +0.52  +0.05  0.59
+ 5 dir0.5 0.95 base     MR  0.5 rffl       5  0.745   -4.2%   2  0.00    0  0.27  +0.78  +0.25  0.86
+ 5 dir0.5 0.95 base     MR  0.5 rffl-agg   5  0.812  -11.9%   0  0.20    0  0.25  +0.56  -0.09  0.32
+10 iid    0.95 base     MR    0 rffl       5  0.848   -6.4%   0  0.00    0  0.12  +0.59  +0.30  0.92
+10 iid    0.95 base     MR    0 rffl-agg   5  0.936   -1.7%   0  0.00    0  0.10  +0.49  +0.09  0.82
+10 iid    0.95 base     MR  0.5 rffl       5  0.797  -11.5%   1  0.00    0  0.13  +0.68  +0.35  0.93
+10 iid    0.95 base     MR  0.5 rffl-agg   5  0.939   -1.4%   0  0.00    0  0.12  +0.49  -0.17  0.85
+10 dir0.5 0.95 base     MR    0 rffl       5  0.727   -6.8%   2  0.20    0  0.16  +0.67  +0.25  0.89
+10 dir0.5 0.95 base     MR    0 rffl-agg   5  0.858   -6.3%   0  0.20    0  0.11  +0.41  +0.01  0.65
+10 dir0.5 0.95 base     MR  0.5 rffl       5  0.746   -4.8%   1  0.20    0  0.20  +0.81  +0.25  0.90
+10 dir0.5 0.95 base     MR  0.5 rffl-agg   5  0.859   -6.3%   0  0.20    0  0.15  +0.44  -0.19  0.56
+20 iid    0.95 base     MR    0 rffl       5  0.838   -1.9%   0  0.00    0  0.07  +0.56  +0.28  0.93
+20 iid    0.95 base     MR    0 rffl-agg   5  0.938   -0.4%   0  0.00    0  0.05  +0.40  +0.12  0.94
+20 iid    0.95 base     MR  0.5 rffl       5  0.826   -3.1%   0  0.00    0  0.08  +0.67  +0.31  0.92
+20 iid    0.95 base     MR  0.5 rffl-agg   5  0.936   -0.6%   0  0.00    0  0.06  +0.37  -0.09  0.94
+20 dir0.5 0.95 base     MR    0 rffl       5  0.723   -4.6%   3  0.40    0  0.10  +0.68  +0.28  0.87
+20 dir0.5 0.95 base     MR    0 rffl-agg   5  0.909   -1.7%   0  1.20    1  0.04  +0.26  +0.02  0.88
+20 dir0.5 0.95 base     MR  0.5 rffl       5  0.752   -1.8%   0  0.60    0  0.11  +0.79  +0.34  0.88
+20 dir0.5 0.95 base     MR  0.5 rffl-agg   5  0.904   -2.2%   0  1.00    0  0.06  +0.32  -0.15  0.93
+10 iid    0.95 base     SF  0.5 rffl       5  0.901   -1.1%   0  0.00    5  0.01  -0.02   +nan  0.95
+10 iid    0.95 base     SF  0.5 rffl-agg   5  0.953   -0.0%   0  0.00    5  0.01  -0.17  -0.20  0.96
+10 iid    0.95 base     LF  0.5 rffl       5  0.903   -0.9%   0  0.00    0  0.09  +0.39   +nan  0.95
+10 iid    0.95 base     LF  0.5 rffl-agg   5  0.953   -0.0%   0  0.00    0  0.07  +0.24  -0.03  0.95
+10 dir0.5 0.95 base     SF  0.5 rffl       5  0.778   -1.6%   0  0.00    4  0.06  +0.12   +nan  0.91
+10 dir0.5 0.95 base     SF  0.5 rffl-agg   5  0.879   -4.2%   0  1.00    3  0.07  +0.07  -0.25  0.95
+10 dir0.5 0.95 base     LF  0.5 rffl       5  0.788   -0.7%   0  0.00    0  0.12  +0.40   +nan  0.93
+10 dir0.5 0.95 base     LF  0.5 rffl-agg   5  0.921   -0.1%   0  0.20    1  0.11  +0.27  -0.08  0.94
+10 dir0.1 0.95 base     SF  0.5 rffl       5  0.425   -0.1%   5  4.20    1  0.22  +0.37  -0.05  0.37
+10 dir0.1 0.95 base     SF  0.5 rffl-agg   5  0.217  -53.4%   5  7.60    0  0.46  +0.70  -0.42  0.25
+10 dir0.1 0.95 base     LF  0.5 rffl       5  0.428   +0.3%   5  2.60    0  0.24  +0.55   +nan  0.37
+10 dir0.1 0.95 base     LF  0.5 rffl-agg   5  0.758   +0.8%   0  4.40    0  0.26  +0.48  -0.21  0.58
+10 dir0.5  0.5 base     MR  0.5 rffl       5  0.761   -2.4%   1  2.80    0  0.28  +0.86  +0.29  0.90
+10 dir0.5  0.5 base     MR  0.5 rffl-agg   5  0.774  -10.7%   1  5.00    1  0.21  +0.54  -0.06  0.26
+10 dir0.5 0.95 adap-1.5 MR  0.5 rffl       5  0.793   +0.1%   0  0.20    0  0.17  +0.60  +0.13  0.93
+10 dir0.5 0.95 adap-1.5 MR  0.5 rffl-agg   5  0.925   +3.5%   0  0.20    0  0.12  +0.32  -0.16  0.94
+10 dir0.5 0.95 wcap-1   MR  0.5 rffl       5  0.777   -1.0%   0  0.00    0  0.10  +0.68  +0.20  0.92
+10 dir0.5 0.95 wcap-1   MR  0.5 rffl-agg   5  0.916   -1.5%   0  0.00    0  0.10  +0.37  -0.19  0.94

@@ -1,0 +1,196 @@
+{
+  "dataset": "ton-iot",
+  "version": "v1",
+  "n_model_features": 113,
+  "ips_strictly_excluded_from_features": true,
+  "threshold": {
+    "min_rows": 500,
+    "min_classes": 2,
+    "policy": "omit (never merge)"
+  },
+  "train_partition": {
+    "kind": "src-ip",
+    "min_rows": 500,
+    "min_classes": 2,
+    "n_clients": 9,
+    "n_ips_total": 51,
+    "n_ips_retained": 9,
+    "n_ips_omitted": 42,
+    "n_rows_pool": 137141,
+    "n_rows_retained": 123198,
+    "n_rows_omitted": 13943,
+    "retained_row_fraction": 0.8983309148978059,
+    "omitted_policy": "omit (never merge small or single-class IP groups)",
+    "sizes": [
+      43586,
+      21785,
+      16137,
+      15682,
+      10908,
+      5304,
+      4536,
+      2998,
+      2262
+    ],
+    "n_classes_per_client": [
+      6,
+      6,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "anonymous_client_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "nmi_retained": 0.6195829357610706,
+    "nmi_all_pool": 0.5915223651796387,
+    "redraws": 0,
+    "alpha_dir": null,
+    "min_size": 500
+  },
+  "train_classes_covered": 10,
+  "train_classes_total": 10,
+  "seed_stability_after_root_carveout": {
+    "root_size": 100,
+    "root_mode": "stratified",
+    "per_seed": {
+      "1": {
+        "n_clients": 9,
+        "same_ip_set_as_full_train": true,
+        "n_rows_retained": 123113,
+        "n_rows_omitted": 13928,
+        "nmi_retained": 0.619596040184856,
+        "sizes": [
+          43556,
+          21769,
+          16125,
+          15667,
+          10902,
+          5301,
+          4533,
+          2998,
+          2262
+        ]
+      },
+      "2": {
+        "n_clients": 9,
+        "same_ip_set_as_full_train": true,
+        "n_rows_retained": 123111,
+        "n_rows_omitted": 13930,
+        "nmi_retained": 0.619558037556673,
+        "sizes": [
+          43558,
+          21768,
+          16125,
+          15672,
+          10900,
+          5301,
+          4531,
+          2995,
+          2261
+        ]
+      },
+      "3": {
+        "n_clients": 9,
+        "same_ip_set_as_full_train": true,
+        "n_rows_retained": 123105,
+        "n_rows_omitted": 13936,
+        "nmi_retained": 0.6196029582966524,
+        "sizes": [
+          43551,
+          21768,
+          16129,
+          15669,
+          10898,
+          5300,
+          4533,
+          2995,
+          2262
+        ]
+      },
+      "4": {
+        "n_clients": 9,
+        "same_ip_set_as_full_train": true,
+        "n_rows_retained": 123111,
+        "n_rows_omitted": 13930,
+        "nmi_retained": 0.6195836453465104,
+        "sizes": [
+          43552,
+          21770,
+          16126,
+          15671,
+          10902,
+          5300,
+          4532,
+          2996,
+          2262
+        ]
+      },
+      "5": {
+        "n_clients": 9,
+        "same_ip_set_as_full_train": true,
+        "n_rows_retained": 123106,
+        "n_rows_omitted": 13935,
+        "nmi_retained": 0.6195654870706289,
+        "sizes": [
+          43549,
+          21775,
+          16126,
+          15671,
+          10897,
+          5298,
+          4534,
+          2995,
+          2261
+        ]
+      }
+    },
+    "all_seeds_identical_ip_set": true
+  },
+  "v1_split_ip_counts": {
+    "train": 51,
+    "val": 42,
+    "test": 46
+  },
+  "test_unseen_ip_subset": {
+    "rows": 3956,
+    "of": 38095,
+    "n_unseen_ips": 37,
+    "ip_overlap_with_train_clients": 0,
+    "class_counts": {
+      "backdoor": 0,
+      "ddos": 2,
+      "dos": 138,
+      "injection": 0,
+      "mitm": 106,
+      "normal": 3590,
+      "password": 0,
+      "ransomware": 4,
+      "scanning": 0,
+      "xss": 116
+    }
+  },
+  "ip_disjoint_client_generalization_split": {
+    "n_ips_train": 31,
+    "n_ips_val": 10,
+    "n_ips_test": 10,
+    "n_rows_train": 124085,
+    "n_rows_val": 36829,
+    "n_rows_test": 29560,
+    "overlap_train_val": 0,
+    "overlap_train_test": 0,
+    "overlap_val_test": 0
+  }
+}

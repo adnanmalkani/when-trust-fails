@@ -1,0 +1,22 @@
+=== Block 4 Pre-Flight Audit: TON-IoT Naturalistic Source-IP Partition ===
+Features verified IP-free: 113 model features (src_ip/dst_ip strictly excluded)
+Threshold: >= 500 rows AND >= 2 distinct classes (smaller/single-class IPs omitted, never merged)
+Train IPs: 9 retained / 42 omitted (total 51)
+Train rows: 123198 retained (89.83%) / 13943 omitted (total 137141)
+Classes covered by retained clients: 10/10
+IP-as-label-proxy NMI (anonymous client_id vs attack type): retained=0.6196 | all_train_ips=0.5915
+Seed stability (seeds 1-5 after stratified root=100): all identical 9-IP set = True
+Test zero-IP-overlap subset (test_unseen_ip): 3956/38095 rows across 37 IPs (overlap with training clients = 0)
+IP-disjoint client-generalization split check: train/val/test IPs = 31/10/10 (all pairwise IP overlaps = 0)
+
+Per-anonymous-client breakdown (train split):
+cid    rows   share n_cls     dominant  purity  top_classes
+  0   43586  35.38%     6          dos   0.292  dos:12739, ddos:11978, password:6977, scanning:6219, injection:5638, normal:35
+  1   21785  17.68%     6    injection   0.401  injection:8735, password:7323, scanning:2512, ddos:2407, dos:451, mitm:357
+  2   16137  13.10%     2          xss   0.649  xss:10470, scanning:5667
+  3   15682  12.73%     3     backdoor   0.853  backdoor:13370, normal:1450, ransomware:862
+  4   10908   8.85%     2       normal   1.000  normal:10906, mitm:2
+  5    5304   4.31%     2   ransomware   0.987  ransomware:5237, backdoor:67
+  6    4536   3.68%     2   ransomware   0.992  ransomware:4501, backdoor:35
+  7    2998   2.43%     2       normal   0.999  normal:2996, mitm:2
+  8    2262   1.84%     2       normal   1.000  normal:2261, dos:1
